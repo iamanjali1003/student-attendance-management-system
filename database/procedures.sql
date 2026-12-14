@@ -65,6 +65,7 @@ CREATE PROCEDURE AutoMarkAbsent(IN p_date DATE, IN p_course_id INT)
 BEGIN
     DECLARE done INT DEFAULT FALSE;
     DECLARE v_student_id INT;
+    DECLARE v_marked INT DEFAULT 0;
 
     -- Cursor to get all enrolled students for the course who don't have attendance for the date
     DECLARE student_cursor CURSOR FOR
@@ -92,12 +93,13 @@ BEGIN
         -- Insert absent record for the student
         INSERT INTO Attendance (student_id, course_id, date, status, marked_by)
         VALUES (v_student_id, p_course_id, p_date, 'Absent', NULL);
+        SET v_marked = v_marked + 1;
     END LOOP;
 
     CLOSE student_cursor;
 
     -- Return count of students marked absent
-    SELECT ROW_COUNT() as students_marked_absent;
+    SELECT v_marked AS students_marked_absent;
 END//
 
 -- Procedure 4: Get course attendance summary
@@ -141,6 +143,7 @@ BEGIN
     DECLARE v_pos INT DEFAULT 1;
     DECLARE v_next_pos INT;
     DECLARE v_student_id_str VARCHAR(10);
+    DECLARE v_marked INT DEFAULT 0;
 
     -- Process comma-separated student IDs
     WHILE v_pos <= LENGTH(p_student_ids) DO
@@ -160,11 +163,12 @@ BEGIN
             status = p_status,
             marked_by = p_marked_by,
             updated_at = CURRENT_TIMESTAMP;
+        SET v_marked = v_marked + 1;
 
         SET v_pos = v_next_pos + 1;
     END WHILE;
 
-    SELECT CONCAT('Attendance marked for ', ROW_COUNT(), ' students') AS result;
+    SELECT CONCAT('Attendance marked for ', v_marked, ' students') AS result;
 END//
 
 -- Procedure 6: Get low attendance students (below threshold)
