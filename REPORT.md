@@ -14,30 +14,30 @@ This system provides a complete solution for educational institutions to manage 
 
 ### Table Creation
 
-![Table Creation](create_tables.png)
+![Table Creation](assets/create_tables.png)
 
 ### Procedures Creation
 
-![Procedures Creation](create_procedures.png)
+![Procedures Creation](assets/create_procedures.png)
 
 ### Triggers Creation
 
-![Triggers Creation](create_triggers.png)
+![Triggers Creation](assets/create_triggers.png)
 
 ### Sample Data
 
-![Sample Data](add_data.png)
+![Sample Data](assets/add_data.png)
 
 ### Query Examples
 
 ###### Attendance Summary with Aggregation
 
-![1](1.png)
+![1](assets/1.png)
 
 ###### Call attendance percentage calculation procedure
 
-![2](2.png)
+![2](assets/2.png)
 
 ###### Department-wise attendance statistics
 
-![3](3.png)
+![3](assets/3.png)
