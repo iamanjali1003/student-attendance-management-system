@@ -17,7 +17,7 @@ its own rules instead of trusting whatever application sits on top of it.
 - Daily attendance with a `Present`, `Absent` or `Late` status
 - One mark per student, course and day, enforced by a composite unique key
 - An audit log written by triggers on every insert, update and delete
-- Attendance can't be marked for a future date; a trigger rejects it
+- Attendance can't be marked for a future date; triggers reject it on insert and update
 - Six stored procedures for reports, bulk marking and finding low attendance
 - Indexes on every foreign key used in joins
 
@@ -59,6 +59,7 @@ its own rules instead of trusting whatever application sits on top of it.
 | `student_delete_log` | before delete on Students | logs the student's records before they go |
 | `validate_attendance_date` | before insert on Attendance | rejects a date in the future |
 | `update_attendance_timestamp` | before update on Attendance | keeps `updated_at` current |
+| `validate_attendance_date_update` | before update on Attendance | rejects changing a date to the future |
 
 **Stored procedures**
 

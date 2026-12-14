@@ -132,4 +132,16 @@ BEGIN
     SET NEW.updated_at = CURRENT_TIMESTAMP;
 END//
 
+-- Trigger 7: Validate attendance date on update (cannot be future date)
+DROP TRIGGER IF EXISTS validate_attendance_date_update//
+CREATE TRIGGER validate_attendance_date_update
+    BEFORE UPDATE ON Attendance
+    FOR EACH ROW
+BEGIN
+    IF NEW.date > CURRENT_DATE THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Attendance cannot be marked for future dates';
+    END IF;
+END//
+
 DELIMITER ;

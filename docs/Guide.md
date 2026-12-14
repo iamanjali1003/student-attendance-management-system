@@ -324,6 +324,7 @@ The system includes several triggers for audit logging and data validation:
 ### 2. Validation Triggers
 
 - **validate_attendance_date**: Prevents future date attendance
+- **validate_attendance_date_update**: Prevents changing a date to the future
 - **update_attendance_timestamp**: Auto-updates modification time
 
 ### 3. Viewing Trigger Logs
