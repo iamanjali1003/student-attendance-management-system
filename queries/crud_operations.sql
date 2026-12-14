@@ -22,7 +22,7 @@ VALUES ('Machine Learning', 'BCS701', 1, 1, 4);
 
 -- Insert course enrollment
 INSERT INTO Course_Enrollments (student_id, course_id, enrollment_date)
-VALUES (1, 1, '2024-01-15');
+VALUES (3, 5, '2024-01-15');
 
 -- Insert attendance record
 INSERT INTO Attendance (student_id, course_id, date, status, marked_by)
