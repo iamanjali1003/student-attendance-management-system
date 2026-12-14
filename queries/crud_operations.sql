@@ -221,7 +221,7 @@ SELECT
     ) AS monthly_attendance_percentage
 FROM Attendance a
 JOIN Courses c ON a.course_id = c.course_id
-GROUP BY YEAR(a.date), MONTH(a.date), c.course_id
+GROUP BY YEAR(a.date), MONTH(a.date), MONTHNAME(a.date), c.course_id
 ORDER BY year DESC, month DESC, c.course_name;
 
 -- Faculty workload report
