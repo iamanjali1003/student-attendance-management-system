@@ -4,9 +4,6 @@
 CREATE DATABASE IF NOT EXISTS student_attendance_db;
 USE student_attendance_db;
 
--- Set SQL mode to continue on errors
-SET sql_mode = '';
-
 -- Drop existing tables if they exist (for clean setup)
 DROP TABLE IF EXISTS Attendance_Log;
 DROP TABLE IF EXISTS Attendance;
