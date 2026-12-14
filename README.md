@@ -7,16 +7,19 @@ A MySQL database for tracking student attendance across departments, faculty and
 ## Overview
 
 Built as the mini project for the DBMS Lab course (BCS403). The schema is
-normalised to third normal form, every change to attendance is logged by
-triggers, and the common reports are stored procedures, so the database enforces
-its own rules instead of trusting whatever application sits on top of it.
+normalised to third normal form, every insert, update and delete run directly on
+attendance is logged by triggers, and the common reports are stored procedures,
+so the database enforces its own rules instead of trusting whatever application
+sits on top of it.
 
 ## Features
 
 - Seven tables covering departments, faculty, students, courses, enrolments and attendance
 - Daily attendance with a `Present`, `Absent` or `Late` status
 - One mark per student, course and day, enforced by a composite unique key
-- An audit log written by triggers on every insert, update and delete
+- An audit log written by triggers on every insert, update and delete run directly
+  on `Attendance` (rows removed by an `ON DELETE CASCADE` aren't logged, because
+  MySQL doesn't fire triggers for foreign key actions)
 - Attendance can't be marked for a future date; triggers reject it on insert and update
 - Six stored procedures for reports, bulk marking and finding low attendance
 - Indexes on every foreign key used in joins
@@ -55,8 +58,8 @@ its own rules instead of trusting whatever application sits on top of it.
 | --- | --- | --- |
 | `attendance_insert_log` | after insert on Attendance | logs the new mark |
 | `attendance_update_log` | after update on Attendance | logs the old and new status |
-| `attendance_delete_log` | after delete on Attendance | logs the removed mark |
-| `student_delete_log` | before delete on Students | logs the student's records before they go |
+| `attendance_delete_log` | before delete on Attendance | logs the removed mark |
+| `student_delete_log` | before delete on Students | logs one row for the deleted student; their attendance marks removed by the cascade aren't logged one by one |
 | `validate_attendance_date` | before insert on Attendance | rejects a date in the future |
 | `update_attendance_timestamp` | before update on Attendance | keeps `updated_at` current |
 | `validate_attendance_date_update` | before update on Attendance | rejects changing a date to the future |
