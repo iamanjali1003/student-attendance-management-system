@@ -3,6 +3,7 @@
 DELIMITER //
 
 -- Procedure 1: Calculate attendance percentage for a student in a specific course
+DROP PROCEDURE IF EXISTS CalculateAttendancePercentage//
 CREATE PROCEDURE CalculateAttendancePercentage(
     IN p_student_id INT,
     IN p_course_id INT,
@@ -38,6 +39,7 @@ BEGIN
 END//
 
 -- Procedure 2: Get attendance percentage for all courses of a student
+DROP PROCEDURE IF EXISTS GetStudentAttendanceReport//
 CREATE PROCEDURE GetStudentAttendanceReport(IN p_student_id INT)
 BEGIN
     SELECT
@@ -61,6 +63,7 @@ BEGIN
 END//
 
 -- Procedure 3: Auto-mark absent for unmarked students by day-end
+DROP PROCEDURE IF EXISTS AutoMarkAbsent//
 CREATE PROCEDURE AutoMarkAbsent(IN p_date DATE, IN p_course_id INT)
 BEGIN
     DECLARE done INT DEFAULT FALSE;
@@ -103,6 +106,7 @@ BEGIN
 END//
 
 -- Procedure 4: Get course attendance summary
+DROP PROCEDURE IF EXISTS GetCourseAttendanceSummary//
 CREATE PROCEDURE GetCourseAttendanceSummary(IN p_course_id INT, IN p_date DATE)
 BEGIN
     SELECT
@@ -130,6 +134,7 @@ BEGIN
 END//
 
 -- Procedure 5: Mark attendance for multiple students at once
+DROP PROCEDURE IF EXISTS BulkMarkAttendance//
 CREATE PROCEDURE BulkMarkAttendance(
     IN p_course_id INT,
     IN p_date DATE,
@@ -172,6 +177,7 @@ BEGIN
 END//
 
 -- Procedure 6: Get low attendance students (below threshold)
+DROP PROCEDURE IF EXISTS GetLowAttendanceStudents//
 CREATE PROCEDURE GetLowAttendanceStudents(IN p_threshold DECIMAL(5,2))
 BEGIN
     SELECT

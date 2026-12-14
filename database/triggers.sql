@@ -3,6 +3,7 @@
 DELIMITER //
 
 -- Trigger 1: Log attendance updates
+DROP TRIGGER IF EXISTS attendance_update_log//
 CREATE TRIGGER attendance_update_log
     AFTER UPDATE ON Attendance
     FOR EACH ROW
@@ -29,6 +30,7 @@ BEGIN
 END//
 
 -- Trigger 2: Log attendance insertions
+DROP TRIGGER IF EXISTS attendance_insert_log//
 CREATE TRIGGER attendance_insert_log
     AFTER INSERT ON Attendance
     FOR EACH ROW
@@ -55,6 +57,7 @@ BEGIN
 END//
 
 -- Trigger 3: Log attendance deletions
+DROP TRIGGER IF EXISTS attendance_delete_log//
 CREATE TRIGGER attendance_delete_log
     BEFORE DELETE ON Attendance
     FOR EACH ROW
@@ -81,6 +84,7 @@ BEGIN
 END//
 
 -- Trigger 4: Log student deletions (cascade information)
+DROP TRIGGER IF EXISTS student_delete_log//
 CREATE TRIGGER student_delete_log
     BEFORE DELETE ON Students
     FOR EACH ROW
@@ -108,6 +112,7 @@ BEGIN
 END//
 
 -- Trigger 5: Validate attendance date (cannot be future date)
+DROP TRIGGER IF EXISTS validate_attendance_date//
 CREATE TRIGGER validate_attendance_date
     BEFORE INSERT ON Attendance
     FOR EACH ROW
@@ -119,6 +124,7 @@ BEGIN
 END//
 
 -- Trigger 6: Auto-update attendance timestamp
+DROP TRIGGER IF EXISTS update_attendance_timestamp//
 CREATE TRIGGER update_attendance_timestamp
     BEFORE UPDATE ON Attendance
     FOR EACH ROW
